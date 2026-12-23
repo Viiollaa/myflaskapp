@@ -65,6 +65,25 @@
       </tbody>
     </table>
   </div>
+<script>
+  const checkIn = document.querySelector('[name="check_in"]');
+  const checkOut = document.querySelector('[name="check_out"]');
+
+  // check in: paling cepat hari ini
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  checkIn.min = now.toISOString().slice(0, 10);
+  checkOut.min = checkIn.min;
+
+  // check out: minimal sehari setelah check in
+  checkIn.addEventListener('change', () => {
+    if (!checkIn.value) return;
+    const next = checkIn.valueAsDate;
+    next.setUTCDate(next.getUTCDate() + 1);
+    checkOut.min = next.toISOString().slice(0, 10);
+    if (checkOut.value && checkOut.value < checkOut.min) checkOut.value = '';
+  });
+</script>
 </body>
 
 </html>
