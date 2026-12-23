@@ -12,15 +12,36 @@
 <body>
   <div class="container mt-4">
     <h2>Viola Hotel Bookings</h2>
-    <form method="post" action="/book" class="mb-3">
-      Check in: <input type="date" name="check_in" required>
-      Check out: <input type="date" name="check_out" required>
-      <input type="text" name="name" placeholder="Name" required>
-      <input type="text" name="phone" placeholder="Phone" required>
-      <input type="text" name="room" placeholder="Room (A1)" required>
-      <button type="submit" class="btn btn-primary">Book</button>
+   <div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5 class="card-title mb-3">New Booking</h5>
+    <form method="post" action="/book" class="row g-3">
+      <div class="col-md-6">
+        <label for="check_in" class="form-label">Check in</label>
+        <input type="date" id="check_in" name="check_in" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label for="check_out" class="form-label">Check out</label>
+        <input type="date" id="check_out" name="check_out" class="form-control" required>
+      </div>
+      <div class="col-md-5">
+        <label for="name" class="form-label">Guest name</label>
+        <input type="text" id="name" name="name" class="form-control" placeholder="Your name" required>
+      </div>
+      <div class="col-md-4">
+        <label for="phone" class="form-label">Phone</label>
+        <input type="tel" id="phone" name="phone" class="form-control" placeholder="0912345678" required>
+      </div>
+      <div class="col-md-3">
+        <label for="room" class="form-label">Room</label>
+        <input type="text" id="room" name="room" class="form-control" placeholder="A1" required>
+      </div>
+      <div class="col-12 d-grid">
+        <button type="submit" class="btn btn-primary">Book Now</button>
+      </div>
     </form>
-
+  </div>
+</div>
     <table class="table table-bordered">
       <thead class="table-dark">
         <tr>
