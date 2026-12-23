@@ -1,3 +1,27 @@
+# Deployment by Viola
+
+This is my fork of the sample project. I deployed it on Render and added a booking form.
+
+- **Public URL:** https://myflaskapp-2u3e.onrender.com
+- **Platform:** Render (Web Service + Render Postgres, free plan, Singapore)
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `gunicorn app:app`
+- **Environment variables:** `DATABASE_URL`, `SECRET_KEY`
+
+## How to load the database
+
+1. Back up the local `hotel` database:
+   `pg_dump -U postgres -h localhost -O -x -d hotel -f hotel.sql`
+2. Restore it to Render:
+   `psql -d "<External Database URL>" -f hotel.sql`
+
+## What I added
+
+- Changed the page heading to "Viola Hotel Bookings"
+- Added a booking form and a `/book` route that saves new bookings to PostgreSQL
+
+---
+
 # myflaskapp
 
 Sample project for the **Deployment Lab: Flask + PostgreSQL** slides
